@@ -4,12 +4,15 @@
 
 | Icon for | Matches |
 |---|---|
-| Manifest | `__manifest__.py`, `__openerp__.py` |
-| Package init | `__init__.py` |
-| Access rights | `ir.model.access.csv` |
-| Languages | `.py`, `.xml`, `.js`/`.mjs`/`.cjs`, `.json`, `.css`, `.scss`, `.csv` |
-| Translations | `.po`, `.pot` |
-| Addon folders | `models`, `views`, `security`, `controllers`, `wizard(s)`, `report(s)`, `data`, `demo`, `i18n`, `i18n_extra`, `static`, `tests` |
+| Odoo files | `__manifest__.py`, `__openerp__.py`, `__init__.py`, `ir.model.access.csv`, `odoo.conf` / `.odoorc`, `.po` / `.pot` |
+| Addon folders | `models`, `views`, `templates`, `security`, `controllers`, `wizard(s)`, `report(s)`, `data`, `demo`, `i18n`, `static`, `tests`, `migrations` / `upgrades` |
+| Languages | Python, XML, HTML, JavaScript, TypeScript, JSON, CSS, SCSS, shell scripts, SQL |
+| Data and docs | CSV, spreadsheets, YAML, Markdown, reStructuredText, text, PDF, README, CHANGELOG, LICENSE |
+| Media | images, SVG, fonts, archives |
+| Tooling | Git, Docker, `.env`, config files, lock files, `package.json`, `requirements.txt` / `pyproject.toml` |
+| Project folders | `.git`, `.github`, `.vscode`, `src`, `lib`, `dist` / `build`, `docs`, `scripts`, `config`, `assets`, `fonts`, `node_modules`, `venv`, `__pycache__` and other caches |
+
+Any other file or folder gets a neutral default icon.
 
 **File icons for Odoo developers.** Odoo Icon Theme will give the files of an Odoo addon their own icons in the Odoo brand colors (purple `#714B67` and teal `#017E84`), so you can find your way around a module at a glance:
 
