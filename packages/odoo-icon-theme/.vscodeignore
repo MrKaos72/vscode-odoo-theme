@@ -1,0 +1,7 @@
+# Only icons/, README, CHANGELOG and LICENSE are published.
+scripts/**
+node_modules/**
+.vscode/**
+**/*.vsix
+**/*.map
+**/.DS_Store

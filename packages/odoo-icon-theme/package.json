@@ -1,0 +1,51 @@
+{
+  "name": "odoo-icon-theme",
+  "displayName": "Odoo Icon Theme",
+  "description": "File icon theme for Odoo developers: manifests, models, views, security files and more, in the Odoo brand colors.",
+  "version": "0.0.1",
+  "publisher": "MrKaos",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MrKaos72/vscode-odoo-theme.git",
+    "directory": "packages/odoo-icon-theme"
+  },
+  "bugs": {
+    "url": "https://github.com/MrKaos72/vscode-odoo-theme/issues"
+  },
+  "homepage": "https://github.com/MrKaos72/vscode-odoo-theme/tree/main/packages/odoo-icon-theme#readme",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "odoo",
+    "icons",
+    "icon theme",
+    "file icons"
+  ],
+  "galleryBanner": {
+    "color": "#714B67",
+    "theme": "dark"
+  },
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "odoo-icons",
+        "label": "Odoo Icons",
+        "path": "./icons/odoo-icon-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "vsce package --no-dependencies",
+    "publish:vsce": "vsce publish --no-dependencies",
+    "publish:ovsx": "ovsx publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.0",
+    "ovsx": "^0.10.5"
+  }
+}
