@@ -2,7 +2,7 @@
   "name": "odoo-icon-theme",
   "displayName": "Odoo Icon Theme",
   "description": "File icon theme for Odoo developers: manifests, models, views, security files and more, in the Odoo brand colors.",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "publisher": "MrKaos",
   "license": "MIT",
   "icon": "images/icon.png",

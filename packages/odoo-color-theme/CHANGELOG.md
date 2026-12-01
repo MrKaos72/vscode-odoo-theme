@@ -3,12 +3,7 @@
 All notable changes to **Odoo Color Theme** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
-
-### Changed
-- New extension icon (color swatches on the brand square), so it no longer looks the same as the Odoo Theme extension pack.
-
-## [0.1.0] - 2026-11-21
+## [0.1.0] - 2026-12-01
 
 ### Added
 - Four variants: **Odoo Dark**, **Odoo Light**, **Odoo Midnight** and **Odoo Community**.
@@ -17,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `semanticHighlighting` and `semanticTokenColors` tuned for Pylance: class references are colored as types, class declarations as classes, and `self`/`cls` are italic.
 - Python injection grammar that highlights Odoo ORM attributes (`_name`, `_inherit`, `_description`, `_order`, `_rec_name`, `_table`, …) and `fields.*` / `models.*` references.
 - A single `palette.json` as the source of truth, with a dependency-free build.
+- Extension icon: four color swatches on the brand square.
 - Quality scripts: WCAG AA contrast check (`check-contrast.js`), theme validation (`validate-themes.js`) and a highlighting test against VS Code's real grammars (`test-grammar.js`).
 
 ### Adjusted for contrast (WCAG AA 4.5:1)

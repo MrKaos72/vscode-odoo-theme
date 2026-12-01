@@ -94,7 +94,7 @@ Want a different status bar or bold ORM attributes? Override any color in your `
 Odoo Color Theme is one of the two extensions of the **Odoo Theme** project:
 
 - **Odoo Color Theme** (this extension): editor and workbench colors.
-- **Odoo Icon Theme** (in development): file icons for Odoo addons (manifests, models, views, security files…).
+- **Odoo Icon Theme**: file icons for Odoo addons (manifests, models, views, security files…).
 
 Install the **Odoo Theme** extension pack to get both at once.
 

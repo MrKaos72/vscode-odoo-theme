@@ -1,6 +1,10 @@
 # Odoo Icon Theme
 
-> **In development.** This extension is not published yet. It ships a first set of icons:
+**File icons made for Odoo developers.** Odoo Icon Theme gives every part of an Odoo addon its own icon, in Odoo's purple and teal, so you can find your way around a module at a glance: the manifest, models, views, security, wizards, reports, translations and more.
+
+![Odoo Icons in Odoo Dark and Odoo Light](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-theme/main/packages/odoo-icon-theme/images/screenshot.png)
+
+## What gets an icon
 
 | Icon for | Matches |
 |---|---|
@@ -12,17 +16,21 @@
 | Tooling | Git, Docker, `.env`, config files, lock files, `package.json`, `requirements.txt` / `pyproject.toml` |
 | Project folders | `.git`, `.github`, `.vscode`, `src`, `lib`, `dist` / `build`, `docs`, `scripts`, `config`, `assets`, `fonts`, `node_modules`, `venv`, `__pycache__` and other caches |
 
-Any other file or folder gets a neutral default icon.
+Any other file or folder gets a neutral default icon. Every folder icon has an open and a closed version.
 
-![Odoo Icons in Odoo Dark and Odoo Light](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-theme/main/packages/odoo-icon-theme/images/screenshot.png)
+The icons use mid-tone colors, so they read well on dark and light sidebars alike. They look their best with [Odoo Color Theme](https://marketplace.visualstudio.com/items?itemName=MrKaos.odoo-color-theme), but work with any color theme.
 
-**File icons for Odoo developers.** Odoo Icon Theme will give the files of an Odoo addon their own icons in the Odoo brand colors (purple `#714B67` and teal `#017E84`), so you can find your way around a module at a glance:
+## Installation
 
-- `__manifest__.py` and `__init__.py`
-- models, wizards and controllers
-- XML views, data and QWeb templates
-- security files (`ir.model.access.csv`, record rules)
-- translations (`.po` / `.pot`), static assets and tests
+1. Open the Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+2. Search for **Odoo Icon Theme** and click **Install**.
+3. Open **Preferences: File Icon Theme** and pick **Odoo Icons**.
+
+Using VSCodium, Cursor, Gitpod or another editor based on Open VSX? The icon theme is available on [Open VSX](https://open-vsx.org) too.
+
+## Good to know
+
+VS Code picks a file's icon from its name, extension or language, never from the folder it lives in. So every `.xml` file has the same icon, whether it is a view, a data file or a report: the folder icons (`views`, `data`, `report`…) are what tell them apart.
 
 ## Part of Odoo Theme
 
@@ -35,7 +43,7 @@ Install the **Odoo Theme** extension pack to get both at once.
 
 ## Feedback
 
-Ideas for icons are welcome: [open an issue](https://github.com/MrKaos72/vscode-odoo-theme/issues).
+Missing an icon for a file you use every day? [Open an issue](https://github.com/MrKaos72/vscode-odoo-theme/issues).
 
 ## License
 

@@ -7,7 +7,7 @@
 | Package | Extension | What it is |
 |---|---|---|
 | [`packages/odoo-color-theme`](packages/odoo-color-theme) | **Odoo Color Theme** | Color theme with 4 variants (Dark, Light, Midnight, Community) and Odoo-aware highlighting |
-| [`packages/odoo-icon-theme`](packages/odoo-icon-theme) | **Odoo Icon Theme** | File icon theme for Odoo addons (in development: first set of icons) |
+| [`packages/odoo-icon-theme`](packages/odoo-icon-theme) | **Odoo Icon Theme** | File icon theme for Odoo addons, plus the files and folders common to any project |
 | [`packages/odoo-theme`](packages/odoo-theme) | **Odoo Theme** | Extension pack that installs the two extensions above |
 
 ```

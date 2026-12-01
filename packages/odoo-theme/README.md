@@ -5,9 +5,11 @@
 | Extension | What it gives you |
 |---|---|
 | **Odoo Color Theme** | Editor and workbench colors in Odoo's purple and teal, with **Dark**, **Light**, **Midnight** and **Community** variants and highlighting that understands Odoo models, fields, views and OWL components. |
-| **Odoo Icon Theme** *(in development)* | File icons for Odoo addons: manifests, models, views, security files and more. |
+| **Odoo Icon Theme** | File icons for Odoo addons: manifests, models, views, security files, translations and more, in the Odoo brand colors. |
 
 ![Odoo Dark](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-theme/main/packages/odoo-color-theme/images/screenshot-dark.png)
+
+![Odoo Icons](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-theme/main/packages/odoo-icon-theme/images/screenshot.png)
 
 ## Installation
 
