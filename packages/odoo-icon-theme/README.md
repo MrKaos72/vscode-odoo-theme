@@ -14,6 +14,8 @@
 
 Any other file or folder gets a neutral default icon.
 
+![Odoo Icons in Odoo Dark and Odoo Light](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-theme/main/packages/odoo-icon-theme/images/screenshot.png)
+
 **File icons for Odoo developers.** Odoo Icon Theme will give the files of an Odoo addon their own icons in the Odoo brand colors (purple `#714B67` and teal `#017E84`), so you can find your way around a module at a glance:
 
 - `__manifest__.py` and `__init__.py`

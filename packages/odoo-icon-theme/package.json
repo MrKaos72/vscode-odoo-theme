@@ -42,6 +42,7 @@
   },
   "scripts": {
     "build": "node scripts/build-icons.js",
+    "screenshot": "node scripts/make-screenshot.js",
     "package": "npm run build && vsce package --no-dependencies",
     "publish:vsce": "vsce publish --no-dependencies",
     "publish:ovsx": "ovsx publish --no-dependencies"

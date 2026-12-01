@@ -5,3 +5,4 @@ node_modules/**
 **/*.vsix
 **/*.map
 **/.DS_Store
+images/screenshot*.png

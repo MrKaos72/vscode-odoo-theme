@@ -24,7 +24,7 @@ packages/
 ├─ odoo-icon-theme/
 │  ├─ scripts/              ← icon generator (build-icons.js)
 │  ├─ icons/                ← generated SVGs and icon theme definition (odoo-icon-theme.json)
-│  └─ images/               ← extension icon
+│  └─ images/               ← extension icon and GENERATED screenshot
 └─ odoo-theme/              ← extension pack manifest, README and icon
 ```
 
@@ -89,6 +89,8 @@ Run these from `packages/odoo-color-theme`, or from the root with `-w odoo-color
 ## Odoo Icon Theme
 
 The extension contributes the **Odoo Icons** file icon theme. Like the color theme, its files are **never edited by hand**: `scripts/build-icons.js` draws every icon as an inline SVG and writes `icons/*.svg` and `icons/odoo-icon-theme.json`. The brand colors (purple and teal) come from `palette.json`; the other icon colors are mid-tones defined in the script so they stay visible on dark and light sidebars.
+
+`npm run screenshot -w odoo-icon-theme` regenerates `images/screenshot.png`: the explorer showing the sample addon in Odoo Dark and Odoo Light, drawn with the real SVGs and the sidebar colors of the generated themes. It renders the page with headless Chrome or Edge (set `CHROME_PATH` if neither is found) and is not run in CI.
 
 `npm run build -w odoo-icon-theme` regenerates the icons and `npm run package -w odoo-icon-theme` builds the `.vsix`.
 
