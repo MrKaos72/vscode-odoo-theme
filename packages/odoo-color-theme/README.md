@@ -2,7 +2,7 @@
 
 **A VS Code theme made for Odoo developers.** It brings Odoo's purple and teal to your editor and highlights Odoo code the way you read it: models, fields, views and OWL components.
 
-![Odoo Dark](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-color-theme/main/packages/odoo-theme/images/screenshot-dark.png)
+![Odoo Dark](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-theme/main/packages/odoo-color-theme/images/screenshot-dark.png)
 
 ## Who it's for
 
@@ -23,17 +23,17 @@ The main theme, shown at the top of this page. A warm dark background with a pur
 ### Odoo Light
 A bright theme inspired by the Odoo 17 backend: clean white editor, light gray panels and the same purple and teal accents.
 
-![Odoo Light](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-color-theme/main/packages/odoo-theme/images/screenshot-light.png)
+![Odoo Light](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-theme/main/packages/odoo-color-theme/images/screenshot-light.png)
 
 ### Odoo Midnight
 A deeper, darker take on Odoo Dark with a subtle purple tint. Great for late sessions and OLED screens.
 
-![Odoo Midnight](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-color-theme/main/packages/odoo-theme/images/screenshot-midnight.png)
+![Odoo Midnight](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-theme/main/packages/odoo-color-theme/images/screenshot-midnight.png)
 
 ### Odoo Community
 Odoo Dark with the accents flipped: teal leads and purple supports.
 
-![Odoo Community](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-color-theme/main/packages/odoo-theme/images/screenshot-community.png)
+![Odoo Community](https://raw.githubusercontent.com/MrKaos72/vscode-odoo-theme/main/packages/odoo-color-theme/images/screenshot-community.png)
 
 ## Features
 
@@ -89,14 +89,18 @@ Want a different status bar or bold ORM attributes? Override any color in your `
 }
 ```
 
-## Coming soon
+## Part of Odoo Theme
 
-- **Odoo Icons**: file icons for Odoo addons (manifests, models, views, security files…), as a separate extension.
-- **Odoo Extension Pack**: one install for the theme and the icons.
+Odoo Color Theme is one of the two extensions of the **Odoo Theme** project:
+
+- **Odoo Color Theme** (this extension): editor and workbench colors.
+- **Odoo Icon Theme** (in development): file icons for Odoo addons (manifests, models, views, security files…).
+
+Install the **Odoo Theme** extension pack to get both at once.
 
 ## Feedback
 
-Found a color that doesn't look right, or a piece of Odoo code that deserves better highlighting? [Open an issue](https://github.com/MrKaos72/vscode-odoo-color-theme/issues). Ideas and contributions are welcome on [GitHub](https://github.com/MrKaos72/vscode-odoo-color-theme).
+Found a color that doesn't look right, or a piece of Odoo code that deserves better highlighting? [Open an issue](https://github.com/MrKaos72/vscode-odoo-theme/issues). Ideas and contributions are welcome on [GitHub](https://github.com/MrKaos72/vscode-odoo-theme).
 
 ## License
 

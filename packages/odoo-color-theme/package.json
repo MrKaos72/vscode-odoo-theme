@@ -8,13 +8,13 @@
   "icon": "images/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/MrKaos72/vscode-odoo-color-theme.git",
-    "directory": "packages/odoo-theme"
+    "url": "https://github.com/MrKaos72/vscode-odoo-theme.git",
+    "directory": "packages/odoo-color-theme"
   },
   "bugs": {
-    "url": "https://github.com/MrKaos72/vscode-odoo-color-theme/issues"
+    "url": "https://github.com/MrKaos72/vscode-odoo-theme/issues"
   },
-  "homepage": "https://github.com/MrKaos72/vscode-odoo-color-theme/tree/main/packages/odoo-theme#readme",
+  "homepage": "https://github.com/MrKaos72/vscode-odoo-theme/tree/main/packages/odoo-color-theme#readme",
   "engines": {
     "vscode": "^1.100.0"
   },
