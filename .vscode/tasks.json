@@ -6,7 +6,7 @@
       "type": "shell",
       "command": "node",
       "args": ["scripts/build-themes.js"],
-      "options": { "cwd": "${workspaceFolder}/packages/odoo-theme" },
+      "options": { "cwd": "${workspaceFolder}/packages/odoo-color-theme" },
       "problemMatcher": [],
       "presentation": { "reveal": "silent" }
     }

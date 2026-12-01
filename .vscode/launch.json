@@ -2,14 +2,34 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run Odoo Theme",
+      "name": "Run Odoo Theme (color + icons)",
       "type": "extensionHost",
       "request": "launch",
       "args": [
-        "--extensionDevelopmentPath=${workspaceFolder}/packages/odoo-theme",
+        "--extensionDevelopmentPath=${workspaceFolder}/packages/odoo-color-theme",
+        "--extensionDevelopmentPath=${workspaceFolder}/packages/odoo-icon-theme",
         "${workspaceFolder}/samples"
       ],
       "preLaunchTask": "build-themes"
+    },
+    {
+      "name": "Run Odoo Color Theme",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/packages/odoo-color-theme",
+        "${workspaceFolder}/samples"
+      ],
+      "preLaunchTask": "build-themes"
+    },
+    {
+      "name": "Run Odoo Icon Theme",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/packages/odoo-icon-theme",
+        "${workspaceFolder}/samples"
+      ]
     }
   ]
 }

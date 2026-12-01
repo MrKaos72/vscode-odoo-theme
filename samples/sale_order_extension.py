@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Sample file to try Odoo Color Theme (Odoo Python model).
+# Sample file to try Odoo Theme (Odoo Python model).
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 

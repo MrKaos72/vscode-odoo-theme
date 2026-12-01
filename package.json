@@ -1,7 +1,7 @@
 {
-  "name": "odoo-vscode-themes",
+  "name": "vscode-odoo-theme",
   "private": true,
-  "description": "Monorepo: Odoo Color Theme, Odoo Icons (coming soon) and Odoo Extension Pack (coming soon).",
+  "description": "Odoo Theme monorepo: Odoo Color Theme, Odoo Icon Theme and the Odoo Theme extension pack.",
   "workspaces": [
     "packages/*"
   ],
@@ -9,7 +9,7 @@
     "build": "npm run build -w odoo-color-theme",
     "check": "npm run check -w odoo-color-theme",
     "test": "npm run test -w odoo-color-theme",
-    "package": "npm run package -w odoo-color-theme"
+    "package": "npm run package --workspaces --if-present"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",

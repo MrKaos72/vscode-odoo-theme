@@ -1,4 +1,4 @@
-# CI: validates the theme on every push to main and on every pull request.
+# CI: validates the color theme and packages every extension on every push to main and on every pull request.
 name: CI
 
 on:
@@ -21,7 +21,7 @@ env:
 
 jobs:
   theme:
-    name: Build, check & package theme
+    name: Build, check & package extensions
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -41,7 +41,7 @@ jobs:
 
       - name: Themes are committed and up to date
         run: |
-          if ! git diff --exit-code -- packages/odoo-theme/themes; then
+          if ! git diff --exit-code -- packages/odoo-color-theme/themes; then
             echo "::error::The themes in themes/ do not match palette.json. Run 'npm run build' and commit the result."
             exit 1
           fi
@@ -67,15 +67,17 @@ jobs:
         env:
           VSCODE_EXTENSIONS_DIR: ${{ github.workspace }}/.vscode-grammars/extensions
 
-      - name: Package VSIX
-        working-directory: packages/odoo-theme
-        run: npx vsce package --no-dependencies
+      - name: Package VSIX (color theme, icon theme, extension pack)
+        run: |
+          for pkg in odoo-color-theme odoo-icon-theme odoo-theme; do
+            (cd "packages/$pkg" && npx vsce package --no-dependencies)
+          done
 
-      - name: Upload VSIX artifact
+      - name: Upload VSIX artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: odoo-color-theme-vsix
-          path: packages/odoo-theme/*.vsix
+          name: odoo-theme-vsix
+          path: packages/*/*.vsix
           if-no-files-found: error
           retention-days: 14
 
