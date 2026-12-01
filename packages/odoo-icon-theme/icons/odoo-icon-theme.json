@@ -1,8 +1,180 @@
 {
-  "iconDefinitions": {},
-  "fileExtensions": {},
-  "fileNames": {},
-  "folderNames": {},
-  "folderNamesExpanded": {},
-  "languageIds": {}
+  "iconDefinitions": {
+    "_file_file": {
+      "iconPath": "./file-file.svg"
+    },
+    "_file_manifest": {
+      "iconPath": "./file-manifest.svg"
+    },
+    "_file_init": {
+      "iconPath": "./file-init.svg"
+    },
+    "_file_python": {
+      "iconPath": "./file-python.svg"
+    },
+    "_file_xml": {
+      "iconPath": "./file-xml.svg"
+    },
+    "_file_javascript": {
+      "iconPath": "./file-javascript.svg"
+    },
+    "_file_json": {
+      "iconPath": "./file-json.svg"
+    },
+    "_file_css": {
+      "iconPath": "./file-css.svg"
+    },
+    "_file_scss": {
+      "iconPath": "./file-scss.svg"
+    },
+    "_file_csv": {
+      "iconPath": "./file-csv.svg"
+    },
+    "_file_access": {
+      "iconPath": "./file-access.svg"
+    },
+    "_file_po": {
+      "iconPath": "./file-po.svg"
+    },
+    "_file_pot": {
+      "iconPath": "./file-pot.svg"
+    },
+    "_folder_default": {
+      "iconPath": "./folder-default.svg"
+    },
+    "_folder_default_open": {
+      "iconPath": "./folder-default-open.svg"
+    },
+    "_folder_models": {
+      "iconPath": "./folder-models.svg"
+    },
+    "_folder_models_open": {
+      "iconPath": "./folder-models-open.svg"
+    },
+    "_folder_views": {
+      "iconPath": "./folder-views.svg"
+    },
+    "_folder_views_open": {
+      "iconPath": "./folder-views-open.svg"
+    },
+    "_folder_security": {
+      "iconPath": "./folder-security.svg"
+    },
+    "_folder_security_open": {
+      "iconPath": "./folder-security-open.svg"
+    },
+    "_folder_controllers": {
+      "iconPath": "./folder-controllers.svg"
+    },
+    "_folder_controllers_open": {
+      "iconPath": "./folder-controllers-open.svg"
+    },
+    "_folder_wizard": {
+      "iconPath": "./folder-wizard.svg"
+    },
+    "_folder_wizard_open": {
+      "iconPath": "./folder-wizard-open.svg"
+    },
+    "_folder_report": {
+      "iconPath": "./folder-report.svg"
+    },
+    "_folder_report_open": {
+      "iconPath": "./folder-report-open.svg"
+    },
+    "_folder_data": {
+      "iconPath": "./folder-data.svg"
+    },
+    "_folder_data_open": {
+      "iconPath": "./folder-data-open.svg"
+    },
+    "_folder_demo": {
+      "iconPath": "./folder-demo.svg"
+    },
+    "_folder_demo_open": {
+      "iconPath": "./folder-demo-open.svg"
+    },
+    "_folder_i18n": {
+      "iconPath": "./folder-i18n.svg"
+    },
+    "_folder_i18n_open": {
+      "iconPath": "./folder-i18n-open.svg"
+    },
+    "_folder_static": {
+      "iconPath": "./folder-static.svg"
+    },
+    "_folder_static_open": {
+      "iconPath": "./folder-static-open.svg"
+    },
+    "_folder_tests": {
+      "iconPath": "./folder-tests.svg"
+    },
+    "_folder_tests_open": {
+      "iconPath": "./folder-tests-open.svg"
+    }
+  },
+  "file": "_file_file",
+  "folder": "_folder_default",
+  "folderExpanded": "_folder_default_open",
+  "rootFolder": "_folder_default",
+  "rootFolderExpanded": "_folder_default_open",
+  "fileNames": {
+    "__manifest__.py": "_file_manifest",
+    "__openerp__.py": "_file_manifest",
+    "__init__.py": "_file_init",
+    "ir.model.access.csv": "_file_access"
+  },
+  "fileExtensions": {
+    "py": "_file_python",
+    "xml": "_file_xml",
+    "js": "_file_javascript",
+    "mjs": "_file_javascript",
+    "cjs": "_file_javascript",
+    "json": "_file_json",
+    "css": "_file_css",
+    "scss": "_file_scss",
+    "csv": "_file_csv",
+    "po": "_file_po",
+    "pot": "_file_pot"
+  },
+  "languageIds": {
+    "python": "_file_python",
+    "xml": "_file_xml",
+    "javascript": "_file_javascript",
+    "json": "_file_json",
+    "jsonc": "_file_json",
+    "css": "_file_css",
+    "scss": "_file_scss"
+  },
+  "folderNames": {
+    "models": "_folder_models",
+    "views": "_folder_views",
+    "security": "_folder_security",
+    "controllers": "_folder_controllers",
+    "wizard": "_folder_wizard",
+    "wizards": "_folder_wizard",
+    "report": "_folder_report",
+    "reports": "_folder_report",
+    "data": "_folder_data",
+    "demo": "_folder_demo",
+    "i18n": "_folder_i18n",
+    "i18n_extra": "_folder_i18n",
+    "static": "_folder_static",
+    "tests": "_folder_tests"
+  },
+  "folderNamesExpanded": {
+    "models": "_folder_models_open",
+    "views": "_folder_views_open",
+    "security": "_folder_security_open",
+    "controllers": "_folder_controllers_open",
+    "wizard": "_folder_wizard_open",
+    "wizards": "_folder_wizard_open",
+    "report": "_folder_report_open",
+    "reports": "_folder_report_open",
+    "data": "_folder_data_open",
+    "demo": "_folder_demo_open",
+    "i18n": "_folder_i18n_open",
+    "i18n_extra": "_folder_i18n_open",
+    "static": "_folder_static_open",
+    "tests": "_folder_tests_open"
+  }
 }

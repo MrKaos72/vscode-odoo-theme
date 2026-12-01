@@ -40,7 +40,8 @@
     ]
   },
   "scripts": {
-    "package": "vsce package --no-dependencies",
+    "build": "node scripts/build-icons.js",
+    "package": "npm run build && vsce package --no-dependencies",
     "publish:vsce": "vsce publish --no-dependencies",
     "publish:ovsx": "ovsx publish --no-dependencies"
   },

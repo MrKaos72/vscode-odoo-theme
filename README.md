@@ -7,7 +7,7 @@
 | Package | Extension | What it is |
 |---|---|---|
 | [`packages/odoo-color-theme`](packages/odoo-color-theme) | **Odoo Color Theme** | Color theme with 4 variants (Dark, Light, Midnight, Community) and Odoo-aware highlighting |
-| [`packages/odoo-icon-theme`](packages/odoo-icon-theme) | **Odoo Icon Theme** | File icon theme for Odoo addons (in development: scaffold only, no icons yet) |
+| [`packages/odoo-icon-theme`](packages/odoo-icon-theme) | **Odoo Icon Theme** | File icon theme for Odoo addons (in development: first set of icons) |
 | [`packages/odoo-theme`](packages/odoo-theme) | **Odoo Theme** | Extension pack that installs the two extensions above |
 
 ```
@@ -20,7 +20,8 @@ packages/
 │  ├─ themes/               ← GENERATED theme JSON files (do not edit by hand)
 │  └─ images/               ← icon and Marketplace screenshots
 ├─ odoo-icon-theme/
-│  └─ icons/                ← icon theme definition (odoo-icon-theme.json) and, later, the SVGs
+│  ├─ scripts/              ← icon generator (build-icons.js)
+│  └─ icons/                ← generated SVGs and icon theme definition (odoo-icon-theme.json)
 └─ odoo-theme/              ← extension pack manifest, README and icon
 ```
 
@@ -84,7 +85,11 @@ Run these from `packages/odoo-color-theme`, or from the root with `-w odoo-color
 
 ## Odoo Icon Theme
 
-The extension currently contributes an empty icon theme, **Odoo Icons**, defined in `packages/odoo-icon-theme/icons/odoo-icon-theme.json`. Icon colors will come from `palette.json`, like the color theme. `npm run package -w odoo-icon-theme` builds its `.vsix`.
+The extension contributes the **Odoo Icons** file icon theme. Like the color theme, its files are **never edited by hand**: `scripts/build-icons.js` draws every icon as an inline SVG and writes `icons/*.svg` and `icons/odoo-icon-theme.json`. The brand colors (purple and teal) come from `palette.json`; the other icon colors are mid-tones defined in the script so they stay visible on dark and light sidebars.
+
+`npm run build -w odoo-icon-theme` regenerates the icons and `npm run package -w odoo-icon-theme` builds the `.vsix`.
+
+VS Code matches icons by file name, extension, language or folder name, never by path. So every `.xml` file gets the same icon, whether it lives in `views/`, `data/` or `report/`.
 
 ## Odoo Theme (extension pack)
 
@@ -119,7 +124,7 @@ code --extensionDevelopmentPath="$(pwd)/packages/odoo-color-theme" --extensionDe
 
 [`ci.yml`](.github/workflows/ci.yml) runs on every push to `main` and on every pull request:
 
-1. Rebuilds the themes and fails if the committed ones are out of date.
+1. Rebuilds the themes and the icons, and fails if the committed ones are out of date.
 2. Runs the contrast check and the theme validation.
 3. Runs the highlighting test against VS Code's built-in grammars (Python, XML, JS), pinned to a `microsoft/vscode` commit through `VSCODE_GRAMMARS_REF`.
 4. Packages the `.vsix` of the color theme, the icon theme and the extension pack, and uploads them as a run artifact, kept for 14 days.

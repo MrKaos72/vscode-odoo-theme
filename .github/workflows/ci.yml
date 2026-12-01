@@ -46,6 +46,16 @@ jobs:
             exit 1
           fi
 
+      - name: Build icons
+        run: npm run build -w odoo-icon-theme
+
+      - name: Icons are committed and up to date
+        run: |
+          if ! git diff --exit-code -- packages/odoo-icon-theme/icons || [ -n "$(git ls-files --others --exclude-standard packages/odoo-icon-theme/icons)" ]; then
+            echo "::error::The icons in icons/ do not match scripts/build-icons.js. Run 'npm run build -w odoo-icon-theme' and commit the result."
+            exit 1
+          fi
+
       - name: Contrast (WCAG AA) and theme validation
         run: npm run check -w odoo-color-theme
 
