@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Highlighting test: tokenizes the files in samples/ with the grammars shipped with the local
+// Highlighting test: tokenizes files of the sample addon (samples/sale_order_priority/) with the grammars shipped with the local
 // VS Code installation (MagicPython, XML, JavaScript) plus our Odoo injection, applies each theme
 // and checks that specific tokens get the color of the expected role.
 //
@@ -21,65 +21,74 @@ const verbose = process.argv.includes('--verbose');
 
 // Each case: file, text that identifies the line, token to look for (first occurrence) and expected role.
 // role "fg" = no rule (default editor color). "scope" additionally checks for a specific scope.
+// Files of the sample addon (samples/sale_order_priority/).
+const ADDON = 'sale_order_priority';
+const PY_ORDER = `${ADDON}/models/sale_order.py`;
+const PY_PRIORITY = `${ADDON}/models/sale_order_priority.py`;
+const PY_WIZARD = `${ADDON}/wizard/sale_order_priority_wizard.py`;
+const XML_VIEWS = `${ADDON}/views/sale_order_views.xml`;
+const XML_REPORT = `${ADDON}/report/sale_order_templates.xml`;
+const JS_WIDGET = `${ADDON}/static/src/js/priority_badge_field.js`;
+
 const CASES = [
   // Python
-  { file: 'sale_order_extension.py', line: '# -*- coding', token: 'coding', role: 'comment' },
-  { file: 'sale_order_extension.py', line: 'from odoo import', token: 'from', role: 'keyword' },
-  { file: 'sale_order_extension.py', line: 'class SaleOrder(', token: 'class', role: 'keyword' },
-  { file: 'sale_order_extension.py', line: 'class SaleOrder(', token: 'SaleOrder', role: 'class' },
-  { file: 'sale_order_extension.py', line: 'class SaleOrder(', token: 'models', role: 'type' },
-  { file: 'sale_order_extension.py', line: 'class SaleOrder(', token: 'Model', role: 'type' },
-  { file: 'sale_order_extension.py', line: "_inherit = 'sale.order'", token: '_inherit', role: 'orm' },
-  { file: 'sale_order_extension.py', line: "_inherit = 'sale.order'", token: "sale.order", role: 'string' },
-  { file: 'sale_order_extension.py', line: '_description = "Sales', token: '_description', role: 'orm' },
-  { file: 'sale_order_extension.py', line: "_order = 'date_order", token: '_order', role: 'orm' },
-  { file: 'sale_order_extension.py', line: "_name = 'sale.order.priority", token: '_name', role: 'orm' },
-  { file: 'sale_order_extension.py', line: 'delivery_note = fields.Text', token: 'fields', role: 'type' },
-  { file: 'sale_order_extension.py', line: 'delivery_note = fields.Text', token: 'Text', role: 'type' },
-  { file: 'sale_order_extension.py', line: 'delivery_note = fields.Text', token: 'delivery_note', role: 'fg' },
-  { file: 'sale_order_extension.py', line: 'delivery_note = fields.Text', token: 'string', role: 'fg', scope: 'variable.parameter.function-call.python' },
-  { file: 'sale_order_extension.py', line: 'delivery_note = fields.Text', token: 'True', role: 'constant' },
-  { file: 'sale_order_extension.py', line: 'carrier_partner_id = fields.Many2one', token: 'Many2one', role: 'type' },
-  { file: 'sale_order_extension.py', line: "@api.depends('order_line", token: '@', role: 'decorator' },
-  { file: 'sale_order_extension.py', line: "@api.depends('order_line", token: 'depends', role: 'decorator' },
-  { file: 'sale_order_extension.py', line: "@api.depends('order_line", token: 'order_line.price_subtotal', role: 'string' },
-  { file: 'sale_order_extension.py', line: '@api.model', token: 'model', role: 'decorator' },
-  { file: 'sale_order_extension.py', line: 'def _compute_margin_percent(self)', token: 'def', role: 'keyword' },
-  { file: 'sale_order_extension.py', line: 'def _compute_margin_percent(self)', token: '_compute_margin_percent', role: 'function' },
-  { file: 'sale_order_extension.py', line: 'def _compute_margin_percent(self)', token: 'self', role: 'self' },
-  { file: 'sale_order_extension.py', line: 'for order in self:', token: 'self', role: 'self' },
-  { file: 'sale_order_extension.py', line: 'def _get_default_note(cls)', token: 'cls', role: 'self' },
-  { file: 'sale_order_extension.py', line: "cost = sum(", token: 'sum', role: 'type' },
-  { file: 'sale_order_extension.py', line: "cost = sum(", token: 'mapped', role: 'function' },
-  { file: 'sale_order_extension.py', line: '* 100 if cost', token: '100', role: 'constant' },
-  { file: 'sale_order_extension.py', line: '* 100 if cost', token: '/', role: 'operator' },
-  { file: 'sale_order_extension.py', line: "fields.Command.link", token: 'Command', role: 'type' },
-  { file: 'sale_order_extension.py', line: "_name = 'sale.order.priority", token: '=', role: 'operator' },
+  { file: PY_ORDER, line: '# -*- coding', token: 'coding', role: 'comment' },
+  { file: PY_ORDER, line: 'from odoo import', token: 'from', role: 'keyword' },
+  { file: PY_ORDER, line: 'class SaleOrder(', token: 'class', role: 'keyword' },
+  { file: PY_ORDER, line: 'class SaleOrder(', token: 'SaleOrder', role: 'class' },
+  { file: PY_ORDER, line: 'class SaleOrder(', token: 'models', role: 'type' },
+  { file: PY_ORDER, line: 'class SaleOrder(', token: 'Model', role: 'type' },
+  { file: PY_ORDER, line: "_inherit = 'sale.order'", token: '_inherit', role: 'orm' },
+  { file: PY_ORDER, line: "_inherit = 'sale.order'", token: "sale.order", role: 'string' },
+  { file: PY_PRIORITY, line: '_description = "Sales', token: '_description', role: 'orm' },
+  { file: PY_PRIORITY, line: "_order = 'sequence", token: '_order', role: 'orm' },
+  { file: PY_PRIORITY, line: "_name = 'sale.order.priority", token: '_name', role: 'orm' },
+  { file: PY_PRIORITY, line: "_name = 'sale.order.priority", token: '=', role: 'operator' },
+  { file: PY_ORDER, line: 'delivery_note = fields.Text', token: 'fields', role: 'type' },
+  { file: PY_ORDER, line: 'delivery_note = fields.Text', token: 'Text', role: 'type' },
+  { file: PY_ORDER, line: 'delivery_note = fields.Text', token: 'delivery_note', role: 'fg' },
+  { file: PY_ORDER, line: 'delivery_note = fields.Text', token: 'string', role: 'fg', scope: 'variable.parameter.function-call.python' },
+  { file: PY_ORDER, line: 'delivery_note = fields.Text', token: 'True', role: 'constant' },
+  { file: PY_ORDER, line: 'carrier_partner_id = fields.Many2one', token: 'Many2one', role: 'type' },
+  { file: PY_ORDER, line: "@api.depends('order_line", token: '@', role: 'decorator' },
+  { file: PY_ORDER, line: "@api.depends('order_line", token: 'depends', role: 'decorator' },
+  { file: PY_ORDER, line: "@api.depends('order_line", token: 'order_line.price_subtotal', role: 'string' },
+  { file: PY_ORDER, line: '@api.model', token: 'model', role: 'decorator' },
+  { file: PY_ORDER, line: 'def _compute_cost_margin_percent(self)', token: 'def', role: 'keyword' },
+  { file: PY_ORDER, line: 'def _compute_cost_margin_percent(self)', token: '_compute_cost_margin_percent', role: 'function' },
+  { file: PY_ORDER, line: 'def _compute_cost_margin_percent(self)', token: 'self', role: 'self' },
+  { file: PY_ORDER, line: 'for order in self:', token: 'self', role: 'self' },
+  { file: PY_PRIORITY, line: 'def _get_default_color(cls)', token: 'cls', role: 'self' },
+  { file: PY_ORDER, line: 'cost = sum(', token: 'sum', role: 'type' },
+  { file: PY_ORDER, line: 'cost = sum(', token: 'mapped', role: 'function' },
+  { file: PY_ORDER, line: '* 100 if cost', token: '100', role: 'constant' },
+  { file: PY_ORDER, line: '* 100 if cost', token: '/', role: 'operator' },
+  { file: PY_WIZARD, line: 'fields.Command.set', token: 'Command', role: 'type' },
 
   // XML / QWeb
-  { file: 'sale_order_views.xml', line: '<record id="view_order_form', token: 'record', role: 'tag' },
-  { file: 'sale_order_views.xml', line: '<record id="view_order_form', token: 'model', role: 'attribute' },
-  { file: 'sale_order_views.xml', line: '<record id="view_order_form', token: 'ir.ui.view', role: 'string' },
-  { file: 'sale_order_views.xml', line: '<record id="view_order_form', token: '<', role: 'tagPunctuation' },
-  { file: 'sale_order_views.xml', line: "<xpath expr=\"//field[@name='partner_id']\"", token: 'xpath', role: 'tag' },
-  { file: 'sale_order_views.xml', line: "<xpath expr=\"//field[@name='partner_id']\"", token: 'expr', role: 'attribute' },
-  { file: 'sale_order_views.xml', line: "<xpath expr=\"//field[@name='partner_id']\"", token: 'position', role: 'attribute' },
-  { file: 'sale_order_views.xml', line: '<template id="report_saleorder_priority"', token: 'template', role: 'tag' },
-  { file: 'sale_order_views.xml', line: '<div t-if=', token: 't-if', role: 'attribute' },
-  { file: 'sale_order_views.xml', line: '<t t-foreach=', token: 't-foreach', role: 'attribute' },
-  { file: 'sale_order_views.xml', line: '<!-- Sample file', token: 'Sample', role: 'comment' },
+  { file: XML_VIEWS, line: '<record id="sale_order_view_form', token: 'record', role: 'tag' },
+  { file: XML_VIEWS, line: '<record id="sale_order_view_form', token: 'model', role: 'attribute' },
+  { file: XML_VIEWS, line: '<record id="sale_order_view_form', token: 'ir.ui.view', role: 'string' },
+  { file: XML_VIEWS, line: '<record id="sale_order_view_form', token: '<', role: 'tagPunctuation' },
+  { file: XML_VIEWS, line: "<xpath expr=\"//field[@name='partner_id']\"", token: 'xpath', role: 'tag' },
+  { file: XML_VIEWS, line: "<xpath expr=\"//field[@name='partner_id']\"", token: 'expr', role: 'attribute' },
+  { file: XML_VIEWS, line: "<xpath expr=\"//field[@name='partner_id']\"", token: 'position', role: 'attribute' },
+  { file: XML_VIEWS, line: '<!-- Sample file', token: 'Sample', role: 'comment' },
+  { file: XML_REPORT, line: '<template id="report_priority_slip"', token: 'template', role: 'tag' },
+  { file: XML_REPORT, line: '<div t-if=', token: 't-if', role: 'attribute' },
+  { file: XML_REPORT, line: '<t t-foreach=', token: 't-foreach', role: 'attribute' },
 
   // JavaScript (OWL)
-  { file: 'order_widget.js', line: 'import { Component, useState', token: 'import', role: 'keyword' },
-  { file: 'order_widget.js', line: 'import { Component, useState', token: '"@odoo/owl"', role: 'string' },
-  { file: 'order_widget.js', line: 'export class OrderPriorityWidget', token: 'class', role: 'keyword' },
-  { file: 'order_widget.js', line: 'export class OrderPriorityWidget', token: 'OrderPriorityWidget', role: 'class' },
-  { file: 'order_widget.js', line: 'export class OrderPriorityWidget', token: 'Component', role: 'type' },
-  { file: 'order_widget.js', line: 'setup() {', token: 'setup', role: 'function' },
-  { file: 'order_widget.js', line: 'this.orm = useService', token: 'this', role: 'self' },
-  { file: 'order_widget.js', line: 'this.orm = useService', token: 'useService', role: 'function' },
-  { file: 'order_widget.js', line: 'const REFRESH_DELAY', token: '5000', role: 'constant' },
-  { file: 'order_widget.js', line: '// Sample file', token: 'Sample', role: 'comment' },
+  { file: JS_WIDGET, line: 'import { Component, onWillStart', token: 'import', role: 'keyword' },
+  { file: JS_WIDGET, line: 'import { Component, onWillStart', token: '"@odoo/owl"', role: 'string' },
+  { file: JS_WIDGET, line: 'export class PriorityBadgeField', token: 'class', role: 'keyword' },
+  { file: JS_WIDGET, line: 'export class PriorityBadgeField', token: 'PriorityBadgeField', role: 'class' },
+  { file: JS_WIDGET, line: 'export class PriorityBadgeField', token: 'Component', role: 'type' },
+  { file: JS_WIDGET, line: 'setup() {', token: 'setup', role: 'function' },
+  { file: JS_WIDGET, line: 'this.orm = useService', token: 'this', role: 'self' },
+  { file: JS_WIDGET, line: 'this.orm = useService', token: 'useService', role: 'function' },
+  { file: JS_WIDGET, line: 'const LABEL_MAX_LENGTH', token: '12', role: 'constant' },
+  { file: JS_WIDGET, line: '// Sample file', token: 'Sample', role: 'comment' },
 ];
 
 const FILE_SCOPES = {

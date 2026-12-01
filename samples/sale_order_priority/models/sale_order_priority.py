@@ -8,5 +8,10 @@ class SaleOrderPriority(models.Model):
 
     name = fields.Char(required=True, translate=True)
     sequence = fields.Integer(default=10)
-    color = fields.Integer()
+    color = fields.Integer(default=lambda self: self._get_default_color())
     active = fields.Boolean(default=True)
+
+    @classmethod
+    def _get_default_color(cls):
+        """Kanban color index of new priorities (10 is green)."""
+        return 10

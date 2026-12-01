@@ -13,8 +13,8 @@
 ```
 palette.json                ← single source of truth for every color (color theme + icons)
 scripts/make-icons.js       ← generates the Marketplace icon of every extension
-samples/                    ← Odoo files used to test highlighting, and a sample addon
-│                             (sale_order_priority/) to preview the file icons
+samples/                    ← sample Odoo addon (sale_order_priority/) used to test
+│                             the highlighting and to preview the file icons
 packages/
 ├─ odoo-color-theme/
 │  ├─ scripts/              ← build, contrast check, validation, grammar test
@@ -82,7 +82,7 @@ Run these from `packages/odoo-color-theme`, or from the root with `-w odoo-color
 |---|---|
 | `npm run build` | Generates the 4 themes from `palette.json` |
 | `npm run check` | Runs the WCAG AA contrast check and validates the generated themes |
-| `npm run test:grammar` | Tokenizes `samples/` with VS Code's grammars plus the injection and checks token colors |
+| `npm run test:grammar` | Tokenizes the sample addon in `samples/` with VS Code's grammars plus the injection and checks token colors |
 | `npm test` | Runs build, check and test:grammar |
 | `npm run package` | Runs build and check, then `vsce package` |
 

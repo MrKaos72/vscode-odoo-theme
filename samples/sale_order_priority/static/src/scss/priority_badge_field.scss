@@ -1,5 +1,15 @@
+// Sample file: SCSS styles of the priority badge.
+$o-priority-gap: 0.5rem;
+
 .o_priority_badge {
+    display: inline-flex;
+    gap: $o-priority-gap;
     background-color: $o-brand-primary;
     color: $white;
     font-weight: $font-weight-normal;
+    cursor: pointer;
+
+    &:hover {
+        opacity: 0.8;
+    }
 }

@@ -6,11 +6,12 @@
                 <t t-call="web.external_layout">
                     <div class="page">
                         <h2 t-field="order.name"/>
-                        <p>
-                            Priority:
-                            <strong t-field="order.priority_id"/>
-                        </p>
+                        <div t-if="order.priority_id" class="mb-3">
+                            <strong>Priority:</strong>
+                            <span t-field="order.priority_id"/>
+                        </div>
                         <p t-field="order.partner_id"/>
+                        <p t-if="order.delivery_note" t-field="order.delivery_note"/>
                     </div>
                 </t>
             </t>
