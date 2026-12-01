@@ -1,0 +1,5 @@
+# Only images/icon.png, README, CHANGELOG and LICENSE are published.
+node_modules/**
+.vscode/**
+**/*.vsix
+**/.DS_Store

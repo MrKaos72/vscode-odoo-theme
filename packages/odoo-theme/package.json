@@ -1,0 +1,48 @@
+{
+  "name": "odoo-theme",
+  "displayName": "Odoo Theme",
+  "description": "Odoo Color Theme and Odoo Icon Theme in one install: VS Code colors and file icons for Odoo developers.",
+  "version": "0.1.0",
+  "publisher": "MrKaos",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MrKaos72/vscode-odoo-theme.git",
+    "directory": "packages/odoo-theme"
+  },
+  "bugs": {
+    "url": "https://github.com/MrKaos72/vscode-odoo-theme/issues"
+  },
+  "homepage": "https://github.com/MrKaos72/vscode-odoo-theme#readme",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Extension Packs",
+    "Themes"
+  ],
+  "keywords": [
+    "odoo",
+    "theme",
+    "icons",
+    "extension pack"
+  ],
+  "galleryBanner": {
+    "color": "#714B67",
+    "theme": "dark"
+  },
+  "extensionPack": [
+    "MrKaos.odoo-color-theme",
+    "MrKaos.odoo-icon-theme"
+  ],
+  "scripts": {
+    "package": "vsce package --no-dependencies",
+    "publish:vsce": "vsce publish --no-dependencies",
+    "publish:ovsx": "ovsx publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.0",
+    "ovsx": "^0.10.5"
+  }
+}
