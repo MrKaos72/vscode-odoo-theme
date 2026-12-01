@@ -1,0 +1,25 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_order_priority
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+
+#. module: sale_order_priority
+#: model:ir.model.fields,field_description:sale_order_priority.field_sale_order__priority_id
+msgid "Priority"
+msgstr ""
+
+#. module: sale_order_priority
+#: model:ir.actions.act_window,name:sale_order_priority.sale_order_priority_wizard_action
+msgid "Set Priority"
+msgstr ""
+
+#. module: sale_order_priority
+#: model:sale.order.priority,name:sale_order_priority.priority_urgent
+msgid "Urgent"
+msgstr ""

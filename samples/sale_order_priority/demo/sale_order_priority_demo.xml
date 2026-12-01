@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale.sale_order_1" model="sale.order">
+        <field name="priority_id" ref="priority_urgent"/>
+    </record>
+</odoo>

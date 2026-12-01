@@ -12,7 +12,8 @@
 
 ```
 palette.json                ← single source of truth for every color (color theme + icons)
-samples/                    ← typical Odoo addon files used to test highlighting and icons
+samples/                    ← Odoo files used to test highlighting, and a sample addon
+│                             (sale_order_priority/) to preview the file icons
 packages/
 ├─ odoo-color-theme/
 │  ├─ scripts/              ← build, contrast check, validation, grammar test, icon generator

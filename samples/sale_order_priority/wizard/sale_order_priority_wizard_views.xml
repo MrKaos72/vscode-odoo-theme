@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_priority_wizard_view_form" model="ir.ui.view">
+        <field name="name">sale.order.priority.wizard.form</field>
+        <field name="model">sale.order.priority.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Set Priority">
+                <group>
+                    <field name="priority_id"/>
+                    <field name="order_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="action_apply" string="Apply" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_order_priority_wizard_action" model="ir.actions.act_window">
+        <field name="name">Set Priority</field>
+        <field name="res_model">sale.order.priority.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>

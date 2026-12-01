@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="priority_normal" model="sale.order.priority">
+        <field name="name">Normal</field>
+        <field name="sequence">10</field>
+        <field name="color">10</field>
+    </record>
+    <record id="priority_urgent" model="sale.order.priority">
+        <field name="name">Urgent</field>
+        <field name="sequence">20</field>
+        <field name="color">1</field>
+    </record>
+</odoo>
