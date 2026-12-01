@@ -12,17 +12,19 @@
 
 ```
 palette.json                ← single source of truth for every color (color theme + icons)
+scripts/make-icons.js       ← generates the Marketplace icon of every extension
 samples/                    ← Odoo files used to test highlighting, and a sample addon
 │                             (sale_order_priority/) to preview the file icons
 packages/
 ├─ odoo-color-theme/
-│  ├─ scripts/              ← build, contrast check, validation, grammar test, icon generator
+│  ├─ scripts/              ← build, contrast check, validation, grammar test
 │  ├─ syntaxes/             ← Python injection grammar for Odoo constructs
 │  ├─ themes/               ← GENERATED theme JSON files (do not edit by hand)
 │  └─ images/               ← icon and Marketplace screenshots
 ├─ odoo-icon-theme/
 │  ├─ scripts/              ← icon generator (build-icons.js)
-│  └─ icons/                ← generated SVGs and icon theme definition (odoo-icon-theme.json)
+│  ├─ icons/                ← generated SVGs and icon theme definition (odoo-icon-theme.json)
+│  └─ images/               ← extension icon
 └─ odoo-theme/              ← extension pack manifest, README and icon
 ```
 
@@ -34,6 +36,7 @@ Requires Node.js 22+.
 npm install     # dev tools: vsce, ovsx, vscode-textmate, commitlint
 npm test        # build + contrast + validation + highlighting test
 npm run package # build the .vsix of every extension
+npm run build:icons # regenerate the Marketplace icon of the 3 extensions from palette.json
 ```
 
 ## Odoo Color Theme
@@ -81,7 +84,6 @@ Run these from `packages/odoo-color-theme`, or from the root with `-w odoo-color
 | `npm run check` | Runs the WCAG AA contrast check and validates the generated themes |
 | `npm run test:grammar` | Tokenizes `samples/` with VS Code's grammars plus the injection and checks token colors |
 | `npm test` | Runs build, check and test:grammar |
-| `npm run build:icon` | Regenerates `images/icon.png` from the palette |
 | `npm run package` | Runs build and check, then `vsce package` |
 
 ## Odoo Icon Theme

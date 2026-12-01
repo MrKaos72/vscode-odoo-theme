@@ -1,4 +1,4 @@
-# Only icons/, README, CHANGELOG and LICENSE are published.
+# Only icons/, images/icon.png, README, CHANGELOG and LICENSE are published.
 scripts/**
 node_modules/**
 .vscode/**

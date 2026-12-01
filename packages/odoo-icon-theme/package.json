@@ -5,6 +5,7 @@
   "version": "0.0.1",
   "publisher": "MrKaos",
   "license": "MIT",
+  "icon": "images/icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/MrKaos72/vscode-odoo-theme.git",

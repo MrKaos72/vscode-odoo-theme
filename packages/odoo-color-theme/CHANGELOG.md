@@ -3,6 +3,11 @@
 All notable changes to **Odoo Color Theme** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- New extension icon (color swatches on the brand square), so it no longer looks the same as the Odoo Theme extension pack.
+
 ## [0.1.0] - 2026-11-21
 
 ### Added
